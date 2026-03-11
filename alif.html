@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amplop Surat Simpel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Latar Belakang Blur */
+        .blur-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0);
+            backdrop-filter: blur(0px);
+            transition: all 0.5s ease;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .blur-overlay.active {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            pointer-events: all;
+        }
+
+        /* Amplop */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: #f3cd94;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .envelope-lid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #d4ad75;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+            z-index: 12;
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #e6bc83;
+            border-right: 150px solid #e6bc83;
+            border-bottom: 100px solid #e6bc83;
+            border-top: 100px solid transparent;
+            border-radius: 0 0 10px 10px;
+            z-index: 13;
+        }
+
+        /* Kertas Pesan */
+        .paper-card {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 270px;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            z-index: 11;
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(0);
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .paper-card p {
+            font-size: 1rem;
+            color: #444;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Animasi Buka */
+        .envelope-wrapper.open .envelope-lid {
+            transform: rotateX(180deg);
+            z-index: 4;
+        }
+
+        .envelope-wrapper.open .paper-card {
+            opacity: 1;
+            transform: translateY(-130px); /* Naik secukupnya untuk 1 paragraf */
+            z-index: 15;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blur-overlay" id="overlay"></div>
+
+    <div class="envelope-wrapper" id="envelope">
+        <div class="envelope-lid"></div>
+        <div class="envelope-front"></div>
+        
+        <div class="paper-card">
+            <p>"Terima kasih sudah menjadi temen gua selama 2 tahun ini alif, lu adalah temen gua yang paling gua sukain walaupun lu orang nya kekgitu w tetep suka kok. gua berharap lu masih ingat sama gua ketika sudah lulus sekolah ini. terakhir dari gua, gua minta maaf jika ada salah di sikap atau etika."</p>
+        </div>
+
+        <p class="hint">Klik amplop untuk membuka</p>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const overlay = document.getElementById('overlay');
+
+        envelope.addEventListener('click', () => {
+            envelope.classList.toggle('open');
+            overlay.classList.toggle('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            envelope.classList.remove('open');
+            overlay.classList.remove('active');
+        });
+    </script>
+
+</body>
+</html>

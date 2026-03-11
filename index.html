@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan & Kesan</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Background Gradient yang Dinamis */
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        /* Container Grid */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+            perspective: 1000px;
+        }
+
+        /* Card Style - Glassmorphism */
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s forwards;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05) translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Link Button */
+        .card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: white;
+            color: #e73c7e;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .card a:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        /* Petunjuk Penggunaan */
+        .instructions {
+            margin-top: 50px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            max-width: 600px;
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            animation: fadeIn 2s ease-in;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Delay Animasi untuk tiap Card */
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+        .card:nth-child(7) { animation-delay: 0.7s; }
+        .card:nth-child(8) { animation-delay: 0.8s; }
+
+        /* Responsive Mobile */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .container { grid-template-columns: 1fr; }
+            .card { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Pesan & Kesan</h1>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>ADIB AMANULLAH</h2>
+            <p>"Psikologi UI"</p>
+            <a href="adib.html">Lihat Profil</a>
+        </div>
+        <div class="card">
+            <h2>ILHAM ARIFIN</h2>
+            <p>"Teknik Mesin UNJ"</p>
+            <a href="ilham.html">Lihat Profil</a>
+        </div>
+        <div class="card">
+            <h2>FAZA RIZKY GUNAWAN</h2>
+            <p>"Teknik Fisika UNPAD"</p>
+            <a href="faza.html">Lihat Profil</a>
+        </div>
+        <div class="card">
+            <h2>ZAKI NUR RAFI</h2>
+            <p>"Teknik Sipil dan lingkungan ITB"</p>
+            <a href="zaki.html">Lihat Profil</a>
+        </div>
+        <div class="card">
+            <h2>ZIDAN SYAWALUDIN</h2>
+            <p>"Ilmu Matematika UI"</p>
+            <a href="zidan.html">Lihat Profil</a>
+        </div>
+        <div class="card">
+            <h2>FAQIH KAHIRY FATHAN</h2>
+            <p>"Teknik Industri UNSIKA"</p>
+            <a href="faqih.html">Lihat Profil</a>
+        </div>
+        
+        <div class="card">
+            <h2>FAHMI BAIHAQI</h2>
+            <p>"Teknik Sipil dan lingkungan UNTIRTA"</p>
+            <a href="fahmi.html">Lihat Profil</a>
+        </div>
+    </div>
+
+    <div class="card">
+            <h2>GHOIFA ZAFIRA SALWA</h2>
+            <p>"Seni Rupa dan Desain ITB"</p>
+            <a href="ghoifa.html">Lihat Profil</a>
+        </div>
+    </div>
+
+    <div class="card">
+            <h2>NINNO ISKANDAR</h2>
+            <p>"Teknik Lingkungan IPB"</p>
+            <a href="ninno.html">Lihat Profil</a>
+        </div>
+    </div>
+
+    <div class="card">
+            <h2> AZFAR FAISAL</h2>
+            <p>"AHM HONDA MM2100"</p>
+            <a href="asfar.html">Lihat Profil</a>
+        </div>
+    </div>
+
+    <div class="card">
+            <h2> ALIF SYAUQIL</h2>
+            <p>"AHM HONDA MM2100"</p>
+            <a href="alif.html">Lihat Profil</a>
+        </div>
+    </div>
+
+
+    <div class="instructions">
+        <h3>💡 Petunjuk Penggunaan</h3>
+        <p>Gunakan scroll untuk melihat seluruh daftar nama. Arahkan kursor atau ketuk pada kartu untuk melihat efek animasi. Klik tombol <strong>"Lihat Profil"</strong> untuk informasi lebih lanjut mengenai pemilik pesan. jurusan beserta nama universitas adalah tempat kalian yang di inginkan</strong></p>
+    </div>
+
+</body>
+</html>

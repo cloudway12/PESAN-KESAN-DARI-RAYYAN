@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        /* --- Reset & Gaya Dasar --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5; /* Warna latar belakang halaman */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Mencegah scroll saat kertas keluar */
+        }
+
+        /* --- Elemen Utama --- */
+
+        /* Wrapper untuk amplop dan kertas */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+            z-index: 10; /* Di atas overlay */
+        }
+
+        /* Bagian belakang amplop (kotak utama) */
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #d1a97d; /* Warna coklat amplop */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        /* Bagian depan amplop (lipatan segitiga bawah) */
+        .envelope-front {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-top: 100px solid transparent;
+            border-right: 150px solid #c09869; /* Warna sedikit berbeda */
+            border-bottom: 100px solid #c09869;
+            border-left: 150px solid transparent;
+            border-radius: 10px;
+            bottom: 0;
+            z-index: 3;
+        }
+
+        /* Lipatan atas amplop (segitiga yang bisa membuka) */
+        .envelope-top {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-top: 100px solid #b18a5e; /* Warna lipatan atas */
+            border-right: 150px solid transparent;
+            border-left: 150px solid transparent;
+            border-radius: 10px;
+            top: 0;
+            transform-origin: top; /* Titik rotasi di atas */
+            transition: transform 0.4s ease; /* Animasi membuka */
+            z-index: 4; /* Di paling depan awalnya */
+        }
+
+        /* Kertas/Kartu Pesan */
+        .paper-card {
+            position: absolute;
+            width: 280px;
+            height: 380px;
+            background-color: white;
+            border-radius: 5px;
+            padding: 20px;
+            top: 10px;
+            left: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.6s ease-out, opacity 0.6s ease-out, z-index 0s 0.2s; /* Animasi kertas */
+            z-index: 2; /* Di antara belakang dan depan amplop */
+            opacity: 0; /* Awalnya tidak terlihat */
+            transform: translateY(0); /* Posisi awal di dalam */
+            text-align: center;
+        }
+
+        .paper-card h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .paper-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* --- Efek Blur Latar Belakang --- */
+        .blur-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0); /* Awalnya transparan */
+            backdrop-filter: blur(0px); /* Awalnya tidak blur */
+            transition: background-color 0.5s, backdrop-filter 0.5s;
+            z-index: 5; /* Di atas amplop, di bawah kertas yang keluar */
+            display: none; /* Awalnya disembunyikan */
+        }
+
+        /* --- Kelas Pemicu Animasi (Akan ditambahkan oleh JS) --- */
+
+        /* Saat amplop diklik */
+        .envelope-wrapper.open .envelope-top {
+            transform: rotateX(160deg); /* Membuka lipatan atas */
+            z-index: 1; /* Pindah ke belakang kertas */
+        }
+
+        .envelope-wrapper.open .paper-card {
+            opacity: 1; /* Kertas terlihat */
+            transform: translateY(-150px); /* Kertas keluar ke atas */
+            z-index: 15; /* Kertas pindah ke paling depan (di atas overlay) */
+        }
+
+        /* Menampilkan dan mengaktifkan efek blur */
+        .blur-overlay.active {
+            display: block;
+            background-color: rgba(0, 0, 0, 0.4); /* Latar belakang menggelap sedikit */
+            backdrop-filter: blur(8px); /* Efek blur diaktifkan */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="blur-overlay" id="blurOverlay"></div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope-top"></div>
+        <div class="envelope-back"></div>
+        <div class="envelope-front"></div>
+        
+        <div class="paper-card">
+            <h2>DEAR ADIB!</h2>
+            <p>Terima kasih ya dib selama 3 tahun ini, aku nggak bisa bantu kamu secara penuh, Tapi kamu orang nya baik sama aku, aku sering ajak kamu ke tempat yang bagus walaupun ujung ujungnya batal, kamu juga sering ajak aku bicara tentang psikologi jadi aku paham psikologi itu tentang apa sama kamu sudah mengenali beberapa anak semandu yang belum aku kenal menjadi kenal. Tapi jika aku ada salah sikap atau ucapan aku minta maaf ya, semoga kamu bisa ambil psikologi UI ya dib</p></br>
+        </div>
+    </div>
+
+    <script>
+        // Mengambil elemen-elemen yang diperlukan
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const blurOverlay = document.getElementById('blurOverlay');
+
+        // Menambahkan event listener klik pada wrapper amplop
+        envelopeWrapper.addEventListener('click', () => {
+            // Melakukan toggle kelas 'open' pada amplop
+            envelopeWrapper.classList.toggle('open');
+            // Melakukan toggle kelas 'active' pada overlay blur
+            blurOverlay.classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>
